@@ -97,14 +97,11 @@ class OSD(Gtk.Frame):
         # FIXME: Couldn't figure out how to change the thickness of the ProgressBar in Jessie.
         #        We decided to turn off the ProgressBar entirely because it's not necessary for streaming media.
         #        Did solve this in Stretch though, so add it back in later
-        if False:
-            logger.debug('Adding progress bar to OSD')
-            position = Gtk.ProgressBar()
-            vbox.pack_end(position, expand=True, fill=True, padding=0)
+        logger.debug('Adding progress bar to OSD')
+        position = Gtk.ProgressBar()
+        vbox.pack_end(position, expand=True, fill=True, padding=0)
     
-            self.set_position = position.set_fraction
-        else:
-            self.set_position = lambda: None
+        self.set_position = position.set_fraction
 
         vbox.show_all()  # This shows all widgets inside the Frame, allowing me to use show/hide to toggle the frame itself
 

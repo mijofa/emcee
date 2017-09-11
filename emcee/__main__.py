@@ -63,8 +63,8 @@ keybindings = {
         # Time manipulation
         'space': 'toggle_pause',
         'AudioPlay': 'toggle_pause',
-        #'Left': ('seek', -20),  # 20 seconds back
-        #'Right': ('seek', +30),  # 30 seconds forward
+        'Left': ('seek', -20),  # 20 seconds back
+        'Right': ('seek', +30),  # 30 seconds forward
         #'Page_Up': ('seek', -300),  # 5 minutes back
         #'Page_Down': ('seek', +300),  # 5 minutes forward
         'Home': ('set_time', 0),  # Jump to beginning
@@ -147,6 +147,7 @@ class Main(Gtk.Window):
                             lambda _, v: self.osd.push_status("Volume: {v:4.0%}".format(v=v)))
         self.player.connect_after('set_subtitles',
                                   lambda _, __: self.osd.push_status("Subtitles: {}".format(self.player.get_current_subtitles())))
+        self.player.connect_after('position_changed', lambda _, pos: self.osd.set_position(pos))
 
     def on_media_state(self, player, state):
         ## player is the player widget as given by the event, this is the same as self.player
